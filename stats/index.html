@@ -54,7 +54,7 @@ function full(){
     rows.slice(0,5).forEach(function(r){
       var li=document.createElement('li');
       var a=document.createElement('a');
-      a.href=(r.p==='/'?'../':'..'+r.p);a.textContent=(r.p==='/'?'الصفحة الرئيسية':r.p);
+      a.href=(r.p==='/'?'../':'..'+r.p);a.setAttribute('dir','ltr');a.textContent=(r.p==='/'?'الصفحة الرئيسية':r.p);
       li.appendChild(a);li.appendChild(document.createTextNode(' — '+fmt(r.n)));
       ol.appendChild(li);
     });
