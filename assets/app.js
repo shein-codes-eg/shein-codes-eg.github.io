@@ -1,0 +1,13 @@
+var ICOPY='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
+var IOK='<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>';
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-code]'); if(!b) return;
+  var code=b.getAttribute('data-code'), label=b.getAttribute('data-label')||b.textContent, isIcon=b.getAttribute('data-icon')==='1';
+  function done(){
+    if(isIcon){b.innerHTML=IOK;b.classList.add('copied');setTimeout(function(){b.innerHTML=ICOPY;b.classList.remove('copied');},1600);}
+    else{b.textContent='تم النسخ';b.style.background='#1f7a3a';setTimeout(function(){b.textContent=label;b.style.background='';},1600);}
+    if(window.goatcounter&&window.goatcounter.count){try{window.goatcounter.count({path:'copy-'+code,title:'copy '+code,event:true});}catch(err){}}
+  }
+  function fallback(){var t=document.createElement('textarea');t.value=code;t.setAttribute('readonly','');t.style.position='absolute';t.style.left='-9999px';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(err){}document.body.removeChild(t);done();}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,fallback);}else{fallback();}
+});
