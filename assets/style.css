@@ -54,3 +54,5 @@ th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:600}
 td.mono{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;font-weight:700}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.code{font-size:42px}h1{font-size:36px}}
+
+.footlinks{font-size:15px;line-height:2;margin-top:6px}
