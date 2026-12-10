@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إحصائيات الموقع</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.stats-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0}
+@media(min-width:620px){.stats-grid{grid-template-columns:repeat(3,1fr)}}
+.stat{background:#fff8e6;border:1px solid #f0b90b;border-radius:14px;padding:16px;text-align:center}
+.stat .num{display:block;font-size:44px;font-weight:800;line-height:1.1;color:#111}
+.stat .lbl{display:block;margin-top:6px;font-size:18px;color:#444}
+#top{font-size:20px;line-height:1.9;padding-inline-start:22px}
+#top a{word-break:break-all}
+.upd{font-size:16px;color:#666}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">أكواد <span>شي إن</span></div><nav><a href="../">الرئيسية</a><a href="../codes/">الأكواد</a><a href="../products/">المنتجات</a></nav></div></header>
+<main class="wrap" id="top">
+<h1>إحصائيات الموقع</h1>
+<p>أرقام حقيقية من عدّاد الموقع نفسه. الأرقام الكبيرة بتتحدث كل 30 ثانية، والصفحات ونسخ الأكواد كل 5 دقايق.</p>
+<div class="stats-grid">
+<div class="stat"><span class="num" id="n-total">—</span><span class="lbl">إجمالي الزيارات</span></div>
+<div class="stat"><span class="num" id="n-today">—</span><span class="lbl">زيارات النهاردة</span></div>
+<div class="stat"><span class="num" id="n-copies">—</span><span class="lbl">نسخ الأكواد</span></div>
+</div>
+<h2>أكثر 5 صفحات</h2>
+<ol id="top-pages"><li>بيتحمّل…</li></ol>
+<p class="upd" id="upd">—</p>
+<p class="upd">المصادر (referrers) والأجهزة والدول موجودة على لوحة العدّاد: <a href="https://sheincodes.goatcounter.com/" target="_blank" rel="noopener">sheincodes.goatcounter.com</a></p>
+</main>
+<footer><div class="wrap"><p>إحصائيات مباشرة من عدّاد الموقع.</p></div></footer>
+<script>
+(function(){
+var GC='https://sheincodes.goatcounter.com/counter/';
+var PAGES=["/", "/codes/lf58278.html", "/codes/4gs223n.html", "/codes/v5tej32.html", "/codes/6p6n944.html", "/codes/653a4yp.html", "/codes/dlk634w.html", "/codes/4jkb64a.html", "/codes/l273yy2.html", "/codes/3h6wm2q.html", "/codes/5lg6c36.html", "/codes/226473g.html", "/codes/h2qbvhh.html", "/codes/53cu7f6.html", "/codes/", "/products/", "/products/f565597.html", "/products/bu7zd5v.html", "/products/ps4856f.html", "/products/b3svm3t.html", "/products/9955e84.html", "/products/j2ej279.html", "/products/cev2bl3.html", "/products/cevq2yw.html", "/products/b4x935k.html", "/products/x775d5f.html", "/products/b86mu2l.html", "/about.html", "/egypt.html"];
+var COPIES=["226473G", "3H6WM2Q", "4GS223N", "4JKB64A", "53CU7F6", "5LG6C36", "653A4YP", "6P6N944", "9955E84", "B3SVM3T", "B4X935K", "B86MU2L", "BU7ZD5V", "CEV2BL3", "CEVQ2YW", "DLK634W", "F565597", "H2QBVHB", "J2EJ279", "L273YY2", "LF58278", "PS4856F", "V5TEJ32", "X775D5F"];
+function get(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){try{var j=JSON.parse(t);return parseInt(j.count,10)||0}catch(e){return 0}}).catch(function(){return 0});}
+function fmt(n){return (n===null||isNaN(n))?'—':String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function dayRange(){var d=new Date();var p=function(n){return (n<10?'0':'')+n};var a=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());var t=new Date(d.getTime()+86400000);var b=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate());return '?start='+a+'&end='+b;}
+function head(){
+  get(GC+'TOTAL.json').then(function(n){document.getElementById('n-total').textContent=fmt(n)});
+  get(GC+'TOTAL.json'+dayRange()).then(function(n){document.getElementById('n-today').textContent=fmt(n)});
+}
+function full(){
+  var jobs=PAGES.map(function(p){return get(GC+encodeURIComponent(p)+'.json').then(function(n){return {p:p,n:n}})});
+  var cjobs=COPIES.map(function(c){return get(GC+'copy-'+encodeURIComponent(c)+'.json')});
+  Promise.all(jobs).then(function(rows){
+    rows.sort(function(a,b){return b.n-a.n});
+    var ol=document.getElementById('top-pages');ol.innerHTML='';
+    rows.slice(0,5).forEach(function(r){
+      var li=document.createElement('li');
+      var a=document.createElement('a');
+      a.href=(r.p==='/'?'../':'..'+r.p);a.textContent=(r.p==='/'?'الصفحة الرئيسية':r.p);
+      li.appendChild(a);li.appendChild(document.createTextNode(' — '+fmt(r.n)));
+      ol.appendChild(li);
+    });
+  });
+  Promise.all(cjobs).then(function(vals){
+    var s=0;vals.forEach(function(v){s+=v});
+    document.getElementById('n-copies').textContent=fmt(s);
+  });
+  document.getElementById('upd').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+head();full();
+setInterval(head,30000);
+setInterval(full,300000);
+})();
+</script>
+</body>
+</html>
