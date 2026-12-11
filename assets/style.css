@@ -31,6 +31,11 @@ button.icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-widt
 button.icon.copied{background:#1f7a3a}
 .disc{display:inline-block;background:#fff4cc;color:#6b4e00;border-radius:10px;padding:4px 12px;font-weight:700;font-size:18px;margin:0 0 10px}
 .disc small{display:block;font-weight:400;font-size:15px;color:#7a5b00;margin-top:2px}
+.pricebox{background:var(--soft);border:2px solid var(--gold);border-radius:18px;padding:18px;margin:18px 0;text-align:center}
+.pricebox .lbl{font-size:16px;color:var(--muted);margin:0 0 4px}
+.price{font-size:34px;font-weight:800;line-height:1.25;margin:0 0 6px}
+.pricebox .muted{margin:6px 0 0}
+.card .price-sm{font-size:22px;font-weight:800;margin:0 0 4px}
 nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
 nav.jump a{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:16px;color:#111;font-weight:700}
 nav.jump a:active{background:var(--gold)}
