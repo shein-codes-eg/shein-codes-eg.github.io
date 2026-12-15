@@ -36,6 +36,12 @@ button.icon.copied{background:#1f7a3a}
 .price{font-size:34px;font-weight:800;line-height:1.25;margin:0 0 6px}
 .pricebox .muted{margin:6px 0 0}
 .card .price-sm{font-size:22px;font-weight:800;margin:0 0 4px}
+.pickers{display:grid;grid-template-columns:1fr;gap:12px;margin:20px 0}
+@media(min-width:620px){.pickers{grid-template-columns:1fr 1fr}}
+.pick{display:block;background:var(--soft);border:2px solid var(--gold);border-radius:18px;padding:18px;text-align:center;color:var(--ink)}
+.pick:hover{text-decoration:none;background:#fff4cc}
+.pick-name{display:block;font-size:27px;font-weight:800;margin:0 0 4px}
+.pick-sub{display:block;font-size:16px;color:var(--muted);line-height:1.6}
 nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
 nav.jump a{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:16px;color:#111;font-weight:700}
 nav.jump a:active{background:var(--gold)}
