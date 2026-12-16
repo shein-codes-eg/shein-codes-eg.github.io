@@ -17,6 +17,7 @@ h3{font-size:20px;margin:18px 0 6px}
 p{margin:0 0 14px}
 .lead{font-size:20px;color:#333}
 .muted{color:var(--muted);font-size:16px}
+.codebox.hot{background:#fff7e0;border:2px solid #f0c000}
 .codebox{background:var(--soft);border:2px dashed var(--gold);border-radius:18px;padding:18px;margin:18px 0;text-align:center}
 .codebox .lbl{font-size:16px;color:var(--muted);margin:0 0 6px}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:36px;font-weight:700;letter-spacing:3px;direction:ltr;display:block;margin:0 0 12px;user-select:all}
