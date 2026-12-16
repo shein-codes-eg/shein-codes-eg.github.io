@@ -60,6 +60,7 @@ li{margin:0 0 8px}
 .steps li{margin-bottom:14px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:15px}
 .note{background:var(--soft);border-radius:14px;padding:14px;font-size:17px}
+.disclosure{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:16px 0 4px;font-size:17px;line-height:1.7;color:#333}
 table{width:100%;border-collapse:collapse;font-size:17px}
 th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:600}
