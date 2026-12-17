@@ -11,3 +11,12 @@ document.addEventListener('click',function(e){
   function fallback(){var t=document.createElement('textarea');t.value=code;t.setAttribute('readonly','');t.style.position='absolute';t.style.left='-9999px';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(err){}document.body.removeChild(t);done();}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,fallback);}else{fallback();}
 });
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a'); if(!a) return;
+  var h=a.href||'', name=null;
+  if(h.indexOf('rzekl.com')>-1){name='click-ali';}
+  else if(h.indexOf('shein.com')>-1){name='click-shein';}
+  else if(h.indexOf('noon.com')>-1){name='click-noon';}
+  if(!name) return;
+  if(window.goatcounter&&window.goatcounter.count){try{window.goatcounter.count({path:name,title:name,event:true});}catch(err){}}
+});
