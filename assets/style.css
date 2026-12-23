@@ -11,6 +11,7 @@ header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand span{color:var(--gold)}
 nav{display:flex;gap:16px;flex-wrap:wrap}
 nav a{color:#eee;font-size:17px}
+@media(max-width:600px){header{padding:10px 0}nav{flex-wrap:nowrap;overflow-x:auto;gap:14px;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{font-size:16px;white-space:nowrap}nav a[href$="about.html"]{display:none}}
 h1{font-size:30px;line-height:1.4;margin:26px 0 10px}
 h2{font-size:23px;margin:30px 0 8px}
 h3{font-size:20px;margin:18px 0 6px}
