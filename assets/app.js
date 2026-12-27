@@ -20,3 +20,28 @@ document.addEventListener('click',function(e){
   if(!name) return;
   if(window.goatcounter&&window.goatcounter.count){try{window.goatcounter.count({path:name,title:name,event:true});}catch(err){}}
 });
+
+/* channel attribution: carry utm_source into affiliate subid so Admitad clicks are separable */
+(function(){
+  try{
+    var m=location.search.match(/[?&]utm_source=([^&]+)/);
+    var ch=m?decodeURIComponent(m[1]).replace(/[^a-z0-9_-]/gi,'').slice(0,24):'';
+    if(ch){document.cookie='ch='+ch+';path=/;max-age=2592000;samesite=lax';}
+    else{var c=document.cookie.match(/(?:^|;\s*)ch=([^;]+)/);ch=c?c[1]:'';}
+    if(!ch) return;
+    var hosts=['rzekl.com','ad.admitad.com','plrvq.com','dorinebeaumont.com'];
+    function fix(){
+      var as=document.querySelectorAll('a[href]');
+      for(var i=0;i<as.length;i++){
+        var a=as[i], h=a.getAttribute('href')||'';
+        if(h.indexOf('/g/')<0) continue;
+        var ok=false;
+        for(var j=0;j<hosts.length;j++){ if(h.indexOf(hosts[j])>-1){ok=true;break;} }
+        if(!ok) continue;
+        if(/[?&]subid=/.test(h)){ a.setAttribute('href', h.replace(/([?&])subid=[^&]*/,'$1subid='+ch)); }
+        else { a.setAttribute('href', h + (h.indexOf('?')>-1?'&':'?') + 'subid=' + ch); }
+      }
+    }
+    if(document.readyState!=='loading') fix(); else document.addEventListener('DOMContentLoaded',fix);
+  }catch(e){}
+})();
